@@ -1,0 +1,78 @@
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char names[50][50];
+    char phones[50][15];
+    char searchName[50];
+    int count = 0;
+    int choice = 0;
+    int i, found;
+
+    while (choice != 4) {
+        printf("\n--- CONTACT BOOK ---\n");
+        printf("1. Add Contact\n");
+        printf("2. View All Contacts\n");
+        printf("3. Search Contact by Name\n");
+        printf("4. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                if (count >= 50) {
+                    printf("Contact book is full!\n");
+                } else {
+                    printf("Enter name: ");
+                    scanf("%s", names[count]);
+                    printf("Enter phone number: ");
+                    scanf("%s", phones[count]);
+                    count++;
+                    printf("Contact added! S.No.: %d\n", count);
+                }
+                break;
+
+            case 2:
+                if (count == 0) {
+                    printf("No contacts found.\n");
+                } else {
+                    printf("\nS.No.\tName\t\tPhone\n");
+                    printf("---------------------------------\n");
+                    for (i = 0; i < count; i++) {
+                        printf("%d\t%s\t\t%s\n", i + 1, names[i], phones[i]);
+                    }
+                }
+                break;
+
+            case 3:
+                if (count == 0) {
+                    printf("No contacts to search.\n");
+                } else {
+                    printf("Enter name to search: ");
+                    scanf("%s", searchName);
+                    found = 0;
+
+                    for (i = 0; i < count; i++) {
+                        if (strcmp(names[i], searchName) == 0) {
+                            printf("Found -> S.No.: %d | Name: %s | Phone: %s\n", i + 1, names[i], phones[i]);
+                            found = 1;
+                        }
+                    }
+
+                    if (found == 0) {
+                        printf("Contact not found.\n");
+                    }
+                }
+                break;
+
+            case 4:
+                printf("Exiting program.\n");
+                break;
+
+            default:
+                printf("Invalid choice! Try again.\n");
+        }
+    }
+
+    return 0;
+}
